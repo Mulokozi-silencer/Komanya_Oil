@@ -1,743 +1,20 @@
-<?php
-// Optional: you can later replace this with actual PHP includes
-// For now, this is a static HTML demo.
-?>
+<?php // Optional PHP includes ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Oil Co. — Natural Skin Care Oils</title>
-  <meta name="description" content="Discover pure, natural skin care oils for glowing, healthy skin. Shop essential oils, carrier oils, and facial oils.">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-  <style>
-    /* ========== RESET & ROOT ========== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    :root {
-      --blue: #2563eb;
-      --blue-dark: #1e40af;
-      --blue-light: #dbeafe;
-      --text-dark: #0f172a;
-      --text-light: #475569;
-      --bg-light: #f8fafc;
-      --white: #ffffff;
-      --shadow: 0 4px 24px rgba(0,0,0,0.06);
-      --radius: 12px;
-      --transition: 0.3s ease;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text-dark);
-      background: var(--white);
-      line-height: 1.6;
-    }
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-    img {
-      max-width: 100%;
-      display: block;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ========== BUTTONS ========== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 24px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border-radius: 50px;
-      border: none;
-      cursor: pointer;
-      transition: var(--transition);
-      font-family: inherit;
-    }
-    .btn-primary {
-      background: var(--blue);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--blue-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--text-dark);
-      border: 1.5px solid #e2e8f0;
-    }
-    .btn-outline:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-      background: var(--blue-light);
-    }
-    .btn-sm {
-      padding: 6px 16px;
-      font-size: 0.8rem;
-    }
-    .btn-lg {
-      padding: 14px 36px;
-      font-size: 1rem;
-    }
-    .btn-full {
-      width: 100%;
-    }
-
-    /* ========== TOAST ========== */
-    #toast-container {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .toast {
-      background: var(--text-dark);
-      color: #fff;
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow);
-      animation: slideIn 0.4s ease;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 260px;
-    }
-    .toast.success { border-left: 4px solid #22c55e; }
-    .toast.error { border-left: 4px solid #ef4444; }
-    .toast i { font-size: 1.2rem; }
-    .toast.success i { color: #22c55e; }
-    .toast.error i { color: #ef4444; }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(40px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    /* ========== NAVBAR ========== */
-    #navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(12px);
-      z-index: 1000;
-      border-bottom: 1px solid rgba(226,232,240,0.5);
-      transition: var(--transition);
-    }
-    #navbar.scrolled {
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-    }
-    .nav-logo .logo-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--blue);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1rem;
-    }
-    .nav-logo span.blue { color: var(--blue); }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      font-weight: 500;
-    }
-    .nav-links a {
-      position: relative;
-      color: var(--text-light);
-      transition: var(--transition);
-      font-size: 0.9rem;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--blue);
-      transition: var(--transition);
-    }
-    .nav-links a:hover { color: var(--text-dark); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .cart-btn {
-      position: relative;
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: var(--text-dark);
-      transition: var(--transition);
-    }
-    .cart-btn:hover { color: var(--blue); }
-    .cart-badge {
-      position: absolute;
-      top: -6px;
-      right: -8px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 700;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      width: 26px;
-      height: 2.5px;
-      background: var(--text-dark);
-      border-radius: 4px;
-      transition: var(--transition);
-    }
-
-    #mobileMenu {
-      display: none;
-      flex-direction: column;
-      background: var(--white);
-      padding: 20px 24px;
-      gap: 16px;
-      border-top: 1px solid #e2e8f0;
-      position: absolute;
-      top: 70px;
-      left: 0;
-      width: 100%;
-      box-shadow: var(--shadow);
-    }
-    #mobileMenu a {
-      font-weight: 500;
-      color: var(--text-light);
-      padding: 6px 0;
-    }
-    #mobileMenu a:hover { color: var(--blue); }
-
-    /* ========== HERO ========== */
-    #hero {
-      padding: 140px 0 80px;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--blue);
-      background: var(--blue-light);
-      padding: 6px 16px 6px 10px;
-      border-radius: 50px;
-      margin-bottom: 20px;
-    }
-    .hero-eyebrow .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--blue);
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .hero-title {
-      font-size: 3rem;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      margin-bottom: 20px;
-    }
-    .hero-title span { color: var(--blue); }
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--text-light);
-      max-width: 480px;
-      margin-bottom: 32px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .hero-trust {
-      display: flex;
-      gap: 24px;
-      margin-top: 32px;
-      flex-wrap: wrap;
-    }
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-light);
-    }
-    .trust-item i { color: var(--blue); }
-
-    .hero-visual {
-      position: relative;
-    }
-    .hero-img-wrap {
-      background: var(--blue-light);
-      border-radius: 24px;
-      overflow: hidden;
-      aspect-ratio: 4/3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--blue);
-      font-weight: 600;
-      font-size: 1.2rem;
-      box-shadow: 0 20px 60px rgba(37, 99, 235, 0.15);
-    }
-    .hero-img-wrap i { font-size: 4rem; opacity: 0.3; }
-    .hero-badge {
-      position: absolute;
-      bottom: -20px;
-      right: -10px;
-      background: var(--white);
-      padding: 16px 24px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .hero-badge i { font-size: 1.6rem; color: var(--blue); }
-    .hero-badge-text strong { display: block; font-size: 0.9rem; }
-    .hero-badge-text span { font-size: 0.8rem; color: var(--text-light); }
-
-    /* ========== FEATURES STRIP ========== */
-    .section-sm { padding: 60px 0; }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 24px;
-    }
-    .feature-card {
-      background: var(--bg-light);
-      padding: 24px 16px;
-      border-radius: var(--radius);
-      text-align: center;
-      transition: var(--transition);
-    }
-    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .feature-card .fc-icon {
-      font-size: 2rem;
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-    .feature-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
-    .feature-card p { font-size: 0.8rem; color: var(--text-light); }
-
-    /* ========== PRODUCTS ========== */
-    .section {
-      padding: 80px 0;
-    }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-      gap: 16px;
-    }
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--blue);
-    }
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin: 4px 0 8px;
-    }
-    .section-sub {
-      color: var(--text-light);
-      max-width: 540px;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 30px;
-    }
-    .product-card {
-      background: var(--white);
-      border: 1px solid #eef2f6;
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: var(--transition);
-    }
-    .product-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
-    }
-    .product-img {
-      height: 200px;
-      background: var(--bg-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      color: var(--blue);
-      opacity: 0.6;
-    }
-    .product-body {
-      padding: 18px 20px 22px;
-    }
-    .product-body h4 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .product-body .product-category {
-      font-size: 0.75rem;
-      color: var(--text-light);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .product-body .product-price {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--blue);
-      margin: 8px 0 12px;
-    }
-    .product-body .btn { width: 100%; }
-
-    /* ========== TESTIMONIALS ========== */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 30px;
-    }
-    .testimonial-card {
-      background: var(--bg-light);
-      padding: 28px;
-      border-radius: var(--radius);
-    }
-    .tc-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; }
-    .tc-text { font-size: 0.95rem; color: var(--text-light); margin-bottom: 16px; }
-    .tc-author {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .tc-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-    }
-    .tc-name { font-weight: 600; font-size: 0.9rem; }
-    .tc-role { font-size: 0.75rem; color: var(--text-light); }
-
-    /* ========== NEWSLETTER ========== */
-    #newsletter {
-      background: var(--blue);
-      color: #fff;
-      padding: 60px 0;
-      border-radius: var(--radius);
-      margin: 0 24px;
-    }
-    .newsletter-inner {
-      max-width: 700px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .newsletter-inner h2 { font-size: 1.8rem; margin-bottom: 8px; }
-    .newsletter-inner p { opacity: 0.85; margin-bottom: 24px; }
-    .newsletter-form {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .newsletter-form input {
-      flex: 1;
-      min-width: 220px;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    .newsletter-form .btn {
-      background: var(--text-dark);
-      color: #fff;
-    }
-    .newsletter-form .btn:hover { background: #1e293b; }
-
-    /* ========== FOOTER ========== */
-    footer {
-      background: var(--text-dark);
-      color: #cbd5e1;
-      padding: 60px 0 30px;
-      margin-top: 40px;
-    }
-    .footer-main {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1.5fr;
-      gap: 40px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid #334155;
-    }
-    .footer-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #fff;
-      margin-bottom: 12px;
-    }
-    .footer-logo .logo-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--blue);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-    }
-    .footer-tagline { font-size: 0.9rem; color: var(--blue); font-weight: 500; }
-    .footer-desc { margin: 12px 0 20px; max-width: 300px; line-height: 1.6; }
-    .footer-social {
-      display: flex;
-      gap: 12px;
-    }
-    .footer-social a {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      transition: var(--transition);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .footer-social a:hover { background: var(--blue); }
-
-    .footer-col h4 {
-      color: #fff;
-      font-size: 1rem;
-      margin-bottom: 16px;
-    }
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .footer-links a {
-      font-size: 0.9rem;
-      transition: var(--transition);
-    }
-    .footer-links a:hover { color: #fff; }
-
-    .footer-contact-items {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .fci {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-    }
-    .fci i { width: 18px; color: var(--blue); }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      padding-top: 24px;
-      font-size: 0.85rem;
-      gap: 12px;
-    }
-    .footer-bottom-links { display: flex; gap: 20px; }
-    .footer-bottom-links a:hover { color: #fff; }
-
-    /* ========== CART MODAL ========== */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.4);
-      backdrop-filter: blur(4px);
-      z-index: 9998;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.active { display: flex; }
-    .modal {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 32px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 80vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.2);
-      position: relative;
-      animation: modalIn 0.3s ease;
-    }
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.95) translateY(20px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      color: var(--text-light);
-      transition: var(--transition);
-    }
-    .modal-close:hover { color: var(--text-dark); }
-    .modal h2 { margin-bottom: 8px; }
-    .modal .modal-sub { color: var(--text-light); margin-bottom: 24px; }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #eef2f6;
-    }
-    .cart-item-info h4 { font-size: 0.95rem; }
-    .cart-item-info span { font-size: 0.8rem; color: var(--text-light); }
-    .cart-item-actions button {
-      background: none;
-      border: none;
-      color: var(--text-light);
-      cursor: pointer;
-      font-size: 1.1rem;
-      padding: 0 6px;
-    }
-    .cart-item-actions button:hover { color: var(--blue); }
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 16px 0;
-      border-top: 2px solid #eef2f6;
-      margin-top: 8px;
-    }
-    .cart-empty { text-align: center; padding: 30px 0; color: var(--text-light); }
-    .cart-empty i { font-size: 3rem; opacity: 0.3; margin-bottom: 12px; }
-
-    /* ========== REVEAL ========== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .reveal.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 992px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-title { font-size: 2.4rem; }
-      .footer-main { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      #mobileMenu.open { display: flex; }
-      .hero-title { font-size: 2rem; }
-      .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-      .footer-main { grid-template-columns: 1fr; }
-      .section-title { font-size: 1.6rem; }
-      #newsletter { margin: 0 12px; padding: 40px 20px; }
-      .hero-badge { position: static; margin-top: 16px; }
-    }
-    @media (max-width: 480px) {
-      .nav-actions .btn { display: none; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOMANYA — Petroleum Jelly · Pure Protection</title>
+  <meta name="description" content="Komanya Petroleum Jelly – premium skin protection and moisture. Pure, reliable, and gentle for daily use." />
+  
+  <!-- External Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 
@@ -749,17 +26,26 @@
   <div class="container">
     <div class="nav-inner">
       <a href="#hero" class="nav-logo">
-        <div class="logo-icon"><i class="fa-solid fa-droplet"></i></div>
-        Komanya<span class="blue">Oil</span>
+        <div class="logo-icon"><img src="assets/images/logo.jpg" alt="KOMANYA" class="product-img-inner"></div>
+        KOMANYA<span></span>
       </a>
       <div class="nav-links">
-        <a href="#hero">Home</a>
-        <a href="#products">Shop</a>
-        <a href="#testimonials">Reviews</a>
-        <a href="#newsletter">Offers</a>
-        <a href="#contact">Contact</a>
+        <a href="#hero" data-lang-en="Home" data-lang-sw="Nyumbani">Home</a>
+        <a href="#products" data-lang-en="Shop" data-lang-sw="Duka">Shop</a>
+        <a href="#testimonials" data-lang-en="Reviews" data-lang-sw="Maoni">Reviews</a>
+        <a href="#newsletter" data-lang-en="Offers" data-lang-sw="Ofa">Offers</a>
+        <a href="#contact" data-lang-en="Contact" data-lang-sw="Wasiliana">Contact</a>
       </div>
       <div class="nav-actions">
+        <!-- Language Toggle -->
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">EN</span>
+        </button>
+        <!-- Dark Mode Toggle -->
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <i class="fa-regular fa-moon" id="darkIcon"></i>
+        </button>
+        <!-- Cart -->
         <button class="cart-btn" id="openCartBtn" aria-label="Open cart">
           <i class="fa-solid fa-bag-shopping"></i>
           <span class="cart-badge" id="cartCount">0</span>
@@ -770,11 +56,11 @@
       </div>
     </div>
     <div id="mobileMenu">
-      <a href="#hero">Home</a>
-      <a href="#products">Shop</a>
-      <a href="#testimonials">Reviews</a>
-      <a href="#newsletter">Offers</a>
-      <a href="#contact">Contact</a>
+      <a href="#hero" data-lang-en="Home" data-lang-sw="Nyumbani">Home</a>
+      <a href="#products" data-lang-en="Shop" data-lang-sw="Duka">Shop</a>
+      <a href="#testimonials" data-lang-en="Reviews" data-lang-sw="Maoni">Reviews</a>
+      <a href="#newsletter" data-lang-en="Offers" data-lang-sw="Ofa">Offers</a>
+      <a href="#contact" data-lang-en="Contact" data-lang-sw="Wasiliana">Contact</a>
     </div>
   </div>
 </nav>
@@ -784,29 +70,31 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-content">
-        <div class="hero-eyebrow"><span class="dot"></span> 100% Natural · Cruelty‑Free</div>
-        <h1 class="hero-title">Glowing skin starts with <span>pure oils</span></h1>
-        <p class="hero-sub">Discover premium cold‑pressed essential oils, nourishing carrier oils, and facial elixirs — crafted for your daily ritual.</p>
+        <div class="hero-eyebrow" data-lang-en="Pure · Protective · Premium" data-lang-sw="Safi · Kinga · Bora">Pure · Protective · Premium</div>
+        <h1 class="hero-title"><span data-lang-en="Your skin’s daily shield" data-lang-sw="Kinga ya kila siku kwa ngozi yako">Your skin’s daily shield</span></h1>
+        <p class="hero-sub" data-lang-en="Komanya Petroleum Jelly – ultra‑pure, deeply moisturizing, and trusted for daily skin protection. Gentle enough for the whole family." 
+           data-lang-sw="Jeli ya Petroli ya Komanya – safi sana, inayolainisha ngozi, na inayoaminika kwa kinga ya kila siku. Mpole kwa familia nzima.">
+           Komanya Petroleum Jelly – ultra‑pure, deeply moisturizing, and trusted for daily skin protection. Gentle enough for the whole family.
+        </p>
         <div class="hero-actions">
-          <a href="#products" class="btn btn-primary btn-lg"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
-          <a href="#newsletter" class="btn btn-outline btn-lg"><i class="fa-regular fa-envelope"></i> Get 15% Off</a>
+          <a href="#products" class="btn btn-primary btn-lg" data-lang-en="Shop Now" data-lang-sw="Nunua Sasa"><i class="fa-solid fa-bag-shopping"></i> Shop Now</a>
+          <a href="#newsletter" class="btn btn-outline btn-lg" data-lang-en="Get 15% Off" data-lang-sw="Pata Punguzo 15%"><i class="fa-regular fa-envelope"></i> Get 15% Off</a>
         </div>
         <div class="hero-trust">
-          <span class="trust-item"><i class="fa-solid fa-check-circle"></i> 100% Pure</span>
-          <span class="trust-item"><i class="fa-solid fa-truck-fast"></i> Free Shipping over 50k</span>
-          <span class="trust-item"><i class="fa-solid fa-award"></i> Lab Tested</span>
+          <span class="trust-item"><i class="fa-solid fa-check-circle"></i> <span data-lang-en="100% Pure" data-lang-sw="100% Safi">100% Pure</span></span>
+          <span class="trust-item"><i class="fa-solid fa-truck-fast"></i> <span data-lang-en="Free Shipping" data-lang-sw="Usafirishaji Bure">Free Shipping</span></span>
+          <span class="trust-item"><i class="fa-solid fa-award"></i> <span data-lang-en="Dermatologically Tested" data-lang-sw="Imepimwa Kibiolojia">Dermatologically Tested</span></span>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-img-wrap">
-          <i class="fa-solid fa-oil-can"></i>
-          <!-- Replace with actual image: <img src="assets/oils-hero.jpg" alt="Skin care oils"> -->
+          <img src="assets/images/logo.jpg" alt="Komanya Petroleum Jelly" class="hero-img">
         </div>
         <div class="hero-badge">
           <i class="fa-regular fa-star"></i>
           <div class="hero-badge-text">
-            <strong>4.9 ★ (200+ reviews)</strong>
-            <span>Trusted by beauty lovers</span>
+            <strong data-lang-en="4.9 ★ (200+)" data-lang-sw="4.9 ★ (200+)">4.9 ★ (200+)</strong>
+            <span data-lang-en="Trusted by families" data-lang-sw="Inaaminika na familia">Trusted by families</span>
           </div>
         </div>
       </div>
@@ -815,13 +103,13 @@
 </section>
 
 <!-- ========== FEATURES STRIP ========== -->
-<section class="section-sm" style="background:var(--bg-light);">
+<section class="section-sm">
   <div class="container">
     <div class="features-grid">
-      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-leaf"></i></div><h4>100% Natural</h4><p>Pure plant‑based ingredients</p></div>
-      <div class="feature-card reveal reveal-delay-1"><div class="fc-icon"><i class="fa-solid fa-flask"></i></div><h4>Lab Tested</h4><p>Quality &amp; purity guaranteed</p></div>
-      <div class="feature-card reveal reveal-delay-2"><div class="fc-icon"><i class="fa-solid fa-truck-fast"></i></div><h4>Fast Delivery</h4><p>Free shipping on orders over 50k</p></div>
-      <div class="feature-card reveal reveal-delay-3"><div class="fc-icon"><i class="fa-regular fa-heart"></i></div><h4>Cruelty‑Free</h4><p>Never tested on animals</p></div>
+      <div class="feature-card reveal"><div class="fc-icon"><i class="fa-solid fa-droplet"></i></div><h4 data-lang-en="Ultra‑Pure" data-lang-sw="Ultra-Safi">Ultra‑Pure</h4><p data-lang-en="Triple‑refined for maximum purity" data-lang-sw="Imetafishwa mara tatu kwa usafi wa hali ya juu">Triple‑refined for maximum purity</p></div>
+      <div class="feature-card reveal reveal-delay-1"><div class="fc-icon"><i class="fa-solid fa-shield-halved"></i></div><h4 data-lang-en="Skin Protection" data-lang-sw="Kinga ya Ngozi">Skin Protection</h4><p data-lang-en="Locks in moisture, shields from elements" data-lang-sw="Hufunga unyevu, inalinda dhidi ya mambo ya nje">Locks in moisture, shields from elements</p></div>
+      <div class="feature-card reveal reveal-delay-2"><div class="fc-icon"><i class="fa-solid fa-truck-fast"></i></div><h4 data-lang-en="Fast Delivery" data-lang-sw="Uwasilishaji Haraka">Fast Delivery</h4><p data-lang-en="Free shipping on orders over 50k" data-lang-sw="Usafirishaji bure kwa maagizo zaidi ya 50k">Free shipping on orders over 50k</p></div>
+      <div class="feature-card reveal reveal-delay-3"><div class="fc-icon"><i class="fa-regular fa-heart"></i></div><h4 data-lang-en="Gentle Care" data-lang-sw="Utunzaji Mpole">Gentle Care</h4><p data-lang-en="Safe for all skin types, including babies" data-lang-sw="Salama kwa aina zote za ngozi, ikiwa ni pamoja na watoto">Safe for all skin types, including babies</p></div>
     </div>
   </div>
 </section>
@@ -831,52 +119,48 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <div class="section-label">Our Collection</div>
-        <h2 class="section-title">Best‑selling skin oils</h2>
-        <p class="section-sub">Pure, potent, and perfect for every skin type.</p>
+        <div class="section-label" data-lang-en="Collection" data-lang-sw="Mkusanyiko">Collection</div>
+        <h2 class="section-title"><span data-lang-en="Our " data-lang-sw="Aina zetu ">Our </span><span class="gold" data-lang-en="Jelly" data-lang-sw="Jeli">Jelly</span> <span data-lang-en="Range" data-lang-sw="Range">Range</span></h2>
+        <p class="section-sub" data-lang-en="Pure, versatile, and perfect for every skin need." data-lang-sw="Safi, inayofaa kwa matumizi mengi, na kamili kwa kila hitaji la ngozi.">Pure, versatile, and perfect for every skin need.</p>
       </div>
-      <a href="#" class="btn btn-outline">View All <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#" class="btn btn-outline btn-sm" data-lang-en="View All" data-lang-sw="Tazama Zote"><i class="fa-solid fa-arrow-right"></i> View All</a>
     </div>
 
     <div class="product-grid">
-      <!-- Product 1 -->
       <div class="product-card reveal">
-        <div class="product-img"><i class="fa-solid fa-droplet"></i></div>
+        <div class="product-img"><img src="assets/images/product1.jpg" alt="Original Petroleum Jelly" class="product-img-inner"></div>
         <div class="product-body">
-          <span class="product-category">Essential Oil</span>
-          <h4>Lavender Calming Oil</h4>
-          <div class="product-price">TZS 12,500</div>
-          <button class="btn btn-primary btn-sm" onclick="addToCart('Lavender Calming Oil', 12500)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          <span class="product-category" data-lang-en="Classic" data-lang-sw="Kawaida">Classic</span>
+          <h4 data-lang-en="Original Petroleum Jelly" data-lang-sw="Jeli Asili ya Petroli">Original Petroleum Jelly</h4>
+          <div class="product-price">TZS 6,500</div>
+          <button class="btn btn-sm" onclick="addToCart('Original Petroleum Jelly', 6500)" data-lang-en="Add to Cart" data-lang-sw="Ongeza kwa Rukwama"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
         </div>
       </div>
-      <!-- Product 2 -->
       <div class="product-card reveal reveal-delay-1">
-        <div class="product-img"><i class="fa-solid fa-seedling"></i></div>
+        <div class="product-img"><img src="assets/images/product2.jpg" alt="Aloe & Vitamin E Jelly" class="product-img-inner"></div>
         <div class="product-body">
-          <span class="product-category">Carrier Oil</span>
-          <h4>Jojoba Glow Oil</h4>
-          <div class="product-price">TZS 9,800</div>
-          <button class="btn btn-primary btn-sm" onclick="addToCart('Jojoba Glow Oil', 9800)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          <span class="product-category" data-lang-en="Aloe Vera" data-lang-sw="Aloe Vera">Aloe Vera</span>
+          <h4 data-lang-en="Aloe &amp; Vitamin E Jelly" data-lang-sw="Jeli ya Aloe na Vitamini E">Aloe &amp; Vitamin E Jelly</h4>
+          <div class="product-price">TZS 8,200</div>
+          <button class="btn btn-sm" onclick="addToCart('Aloe & Vitamin E Jelly', 8200)" data-lang-en="Add to Cart" data-lang-sw="Ongeza kwa Rukwama"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
         </div>
       </div>
-      <!-- Product 3 -->
       <div class="product-card reveal reveal-delay-2">
-        <div class="product-img"><i class="fa-solid fa-sun"></i></div>
+        <div class="product-img"><img src="assets/images/product3.jpg" alt="Cocoa Butter Infused Jelly" class="product-img-inner"></div>
         <div class="product-body">
-          <span class="product-category">Facial Oil</span>
-          <h4>Rosehip Brightening Serum</h4>
-          <div class="product-price">TZS 18,200</div>
-          <button class="btn btn-primary btn-sm" onclick="addToCart('Rosehip Brightening Serum', 18200)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          <span class="product-category" data-lang-en="Cocoa Butter" data-lang-sw="Siagi ya Koko">Cocoa Butter</span>
+          <h4 data-lang-en="Cocoa Butter Infused Jelly" data-lang-sw="Jeli Iliyochanganywa na Siagi ya Koko">Cocoa Butter Infused Jelly</h4>
+          <div class="product-price">TZS 9,000</div>
+          <button class="btn btn-sm" onclick="addToCart('Cocoa Butter Infused Jelly', 9000)" data-lang-en="Add to Cart" data-lang-sw="Ongeza kwa Rukwama"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
         </div>
       </div>
-      <!-- Product 4 -->
       <div class="product-card reveal reveal-delay-3">
-        <div class="product-img"><i class="fa-solid fa-spa"></i></div>
+        <div class="product-img"><img src="assets/images/product4.jpg" alt="Mini Jelly (50ml)" class="product-img-inner"></div>
         <div class="product-body">
-          <span class="product-category">Essential Oil</span>
-          <h4>Tea Tree Purifying Oil</h4>
-          <div class="product-price">TZS 10,500</div>
-          <button class="btn btn-primary btn-sm" onclick="addToCart('Tea Tree Purifying Oil', 10500)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+          <span class="product-category" data-lang-en="Travel Size" data-lang-sw="Ukubwa wa Kusafiria">Travel Size</span>
+          <h4 data-lang-en="Mini Jelly (50ml)" data-lang-sw="Jeli Ndogo (50ml)">Mini Jelly (50ml)</h4>
+          <div class="product-price">TZS 3,500</div>
+          <button class="btn btn-sm" onclick="addToCart('Mini Jelly (50ml)', 3500)" data-lang-en="Add to Cart" data-lang-sw="Ongeza kwa Rukwama"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
         </div>
       </div>
     </div>
@@ -884,90 +168,90 @@
 </section>
 
 <!-- ========== TESTIMONIALS ========== -->
-<section id="testimonials" class="section" style="background:var(--bg-light);">
+<section id="testimonials" class="section section-alt">
   <div class="container">
-    <div class="section-header" style="justify-content:center;text-align:center;">
+    <div class="section-header" style="justify-content:center;text-align:center;border-bottom-color:var(--grey-200);">
       <div>
-        <div class="section-label">Testimonials</div>
-        <h2 class="section-title">What our customers say</h2>
-        <p class="section-sub" style="margin:0 auto;">Real reviews from real people who love their skin.</p>
+        <div class="section-label" data-lang-en="Testimonials" data-lang-sw="Maoni">Testimonials</div>
+        <h2 class="section-title"><span data-lang-en="What our " data-lang-sw="Wanachosema ">What our </span><span class="gold" data-lang-en="customers" data-lang-sw="wateja">customers</span> <span data-lang-en="say" data-lang-sw="sema">say</span></h2>
+        <p class="section-sub" style="margin:0 auto;" data-lang-en="Real stories from people who trust Komanya for daily skin care." data-lang-sw="Hadithi za kweli kutoka kwa watu wanaoamini Komanya kwa huduma ya kila siku ya ngozi.">Real stories from people who trust Komanya for daily skin care.</p>
       </div>
     </div>
     <div class="testimonials-grid">
       <div class="testimonial-card reveal">
         <div class="tc-stars">★★★★★</div>
-        <p class="tc-text">"My skin has never felt so nourished. The lavender oil is a game‑changer for my nighttime routine."</p>
+        <p class="tc-text" data-lang-en="My whole family uses Komanya – it’s the only jelly that doesn’t irritate my baby’s skin. Pure and effective!" data-lang-sw="Familia yangu yote hutumia Komanya – ndiyo jeli pekee ambayo haikwasi ngozi ya mtoto wangu. Safi na yenye ufanisi!">My whole family uses Komanya – it’s the only jelly that doesn’t irritate my baby’s skin. Pure and effective!</p>
         <div class="tc-author">
           <div class="tc-avatar">SM</div>
-          <div><div class="tc-name">Sarah M.</div><div class="tc-role">Arusha, Tanzania</div></div>
+          <div><div class="tc-name">Sarah M.</div><div class="tc-role" data-lang-en="Mwanza, Tanzania" data-lang-sw="Mwanza, Tanzania">Mwanza, Tanzania</div></div>
         </div>
       </div>
       <div class="testimonial-card reveal reveal-delay-1">
         <div class="tc-stars">★★★★★</div>
-        <p class="tc-text">"I love the jojoba oil — it absorbs so quickly and leaves my skin glowing. Fast delivery too!"</p>
+        <p class="tc-text" data-lang-en="I use it for everything – dry hands, chapped lips, even as a makeup remover. Best jelly I’ve ever used." data-lang-sw="Naitumia kwa kila kitu – mikono kavu, midomo iliyopasuka, hata kama kiondoa mapambo. Jeli bora zaidi niliyowahi kutumia.">I use it for everything – dry hands, chapped lips, even as a makeup remover. Best jelly I’ve ever used.</p>
         <div class="tc-author">
-          <div class="tc-avatar" style="background:#0f766e;">JK</div>
-          <div><div class="tc-name">James K.</div><div class="tc-role">Dar es Salaam</div></div>
+          <div class="tc-avatar" style="background:var(--grey-600);">JK</div>
+          <div><div class="tc-name">James K.</div><div class="tc-role" data-lang-en="Dar es Salaam" data-lang-sw="Dar es Salaam">Dar es Salaam</div></div>
         </div>
       </div>
       <div class="testimonial-card reveal reveal-delay-2">
         <div class="tc-stars">★★★★★</div>
-        <p class="tc-text">"The rosehip serum reduced my dark spots in just 2 weeks. Absolutely recommend to anyone!"</p>
+        <p class="tc-text" data-lang-en="The aloe vera version is a lifesaver for sunburn. So soothing and gentle. Highly recommend!" data-lang-sw="Toleo la aloe vera ni mwokozi kwa kuchomwa na jua. Inapoa na ni mpole. Ninapendekeza sana!">The aloe vera version is a lifesaver for sunburn. So soothing and gentle. Highly recommend!</p>
         <div class="tc-author">
-          <div class="tc-avatar" style="background:#7c3aed;">AN</div>
-          <div><div class="tc-name">Amina N.</div><div class="tc-role">Fashion Blogger</div></div>
+          <div class="tc-avatar" style="background:var(--grey-600);">AN</div>
+          <div><div class="tc-name">Amina N.</div><div class="tc-role" data-lang-en="Fashion Blogger" data-lang-sw="Mwandishi wa Mitindo">Fashion Blogger</div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== NEWSLETTER / OFFER ========== -->
+<!-- ========== NEWSLETTER ========== -->
 <section id="newsletter" class="reveal">
   <div class="container">
     <div class="newsletter-inner">
-      <h2>Get 15% off your first order</h2>
-      <p>Subscribe to our newsletter and receive a discount code, plus tips for glowing skin.</p>
+      <h2 data-lang-en="Get 15% off" data-lang-sw="Pata Punguzo 15%">Get 15% off</h2>
+      <p data-lang-en="Subscribe and receive a discount code, plus skincare tips." data-lang-sw="Jisajili na upokee msimbo wa punguzo, pamoja na vidokezo vya utunzaji wa ngozi.">Subscribe and receive a discount code, plus skincare tips.</p>
       <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Check your email for the discount code!', 'success');">
         <input type="email" placeholder="Enter your email address" required>
-        <button class="btn" type="submit"><i class="fa-regular fa-paper-plane"></i> Subscribe</button>
+        <button class="btn" type="submit" data-lang-en="Subscribe" data-lang-sw="Jisajili"><i class="fa-regular fa-paper-plane"></i> Subscribe</button>
       </form>
     </div>
   </div>
 </section>
 
-<!-- ========== CONTACT (simplified) ========== -->
-<section id="contact" class="section" style="padding-bottom:40px;">
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="section">
   <div class="container">
-    <div class="section-header" style="justify-content:center;text-align:center;">
+    <div class="section-header" style="justify-content:center;text-align:center;border-bottom-color:var(--grey-200);">
       <div>
-        <div class="section-label">Contact</div>
-        <h2 class="section-title">We’d love to hear from you</h2>
-        <p class="section-sub" style="margin:0 auto;">Questions about our oils or your order? Reach out anytime.</p>
+        <div class="section-label" data-lang-en="Contact" data-lang-sw="Wasiliana">Contact</div>
+        <h2 class="section-title"><span data-lang-en="Let’s " data-lang-sw="Tuongee ">Let’s </span><span class="gold" data-lang-en="talk" data-lang-sw="sasa">talk</span></h2>
+        <p class="section-sub" style="margin:0 auto;" data-lang-en="Questions about our jelly or your order? Reach out anytime." data-lang-sw="Maswali kuhusu jeli yetu au agizo lako? Wasiliana nasi wakati wowote.">Questions about our jelly or your order? Reach out anytime.</p>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;">
       <div>
-        <div class="contact-item" style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #eef2f6;">
-          <i class="fa-solid fa-phone" style="color:var(--blue);width:20px;"></i>
-          <div><strong>Phone</strong><br>+255 712 345 678</div>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><strong data-lang-en="Phone" data-lang-sw="Simu">Phone</strong><br>+255 712 345 678</div>
         </div>
-        <div class="contact-item" style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #eef2f6;">
-          <i class="fa-regular fa-envelope" style="color:var(--blue);width:20px;"></i>
-          <div><strong>Email</strong><br>hello@pureoil.co.tz</div>
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <div><strong data-lang-en="Email" data-lang-sw="Barua pepe">Email</strong><br>hello@komanya.co.tz</div>
         </div>
-        <div class="contact-item" style="display:flex;gap:14px;padding:12px 0;">
-          <i class="fa-solid fa-location-dot" style="color:var(--blue);width:20px;"></i>
-          <div><strong>Location</strong><br>Arusha, Tanzania</div>
+        <div class="contact-item" style="border-bottom:none;">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><strong data-lang-en="Location" data-lang-sw="Mahali">Location</strong><br>Mwanza, Tanzania</div>
         </div>
       </div>
       <div>
         <form onsubmit="event.preventDefault(); showToast('Message sent! We\'ll reply soon.', 'success');">
           <div style="display:grid;gap:12px;">
-            <input type="text" placeholder="Your Name" class="form-control" style="padding:12px 16px;border:1px solid #e2e8f0;border-radius:8px;font-family:inherit;">
-            <input type="email" placeholder="Your Email" class="form-control" style="padding:12px 16px;border:1px solid #e2e8f0;border-radius:8px;font-family:inherit;">
-            <textarea rows="3" placeholder="Message" class="form-control" style="padding:12px 16px;border:1px solid #e2e8f0;border-radius:8px;font-family:inherit;"></textarea>
-            <button class="btn btn-primary btn-full">Send Message</button>
+            <input type="text" placeholder="Your Name" class="form-control">
+            <input type="email" placeholder="Your Email" class="form-control">
+            <textarea rows="3" placeholder="Message" class="form-control"></textarea>
+            <button class="btn btn-primary btn-full" data-lang-en="Send Message" data-lang-sw="Tuma Ujumbe">Send Message</button>
           </div>
         </form>
       </div>
@@ -980,9 +264,9 @@
   <div class="container">
     <div class="footer-main">
       <div class="footer-brand">
-        <div class="footer-logo"><div class="logo-icon"><i class="fa-solid fa-droplet"></i></div> Pure<span style="color:var(--blue);">Oil</span></div>
-        <p class="footer-tagline">Natural skin care oils</p>
-        <p class="footer-desc">Pure, potent, and sustainably sourced oils for your daily ritual. Made with love in Tanzania.</p>
+        <div class="footer-logo"><div class="logo-icon"><i class="fa-solid fa-jar"></i></div> KOMANYA</div>
+        <p class="footer-tagline" data-lang-en="Pure Petroleum Jelly" data-lang-sw="Jeli Safi ya Petroli">Pure Petroleum Jelly</p>
+        <p class="footer-desc" data-lang-en="Trusted daily skin protection. Pure, gentle, and made with care in Tanzania." data-lang-sw="Kinga inayoaminika ya kila siku ya ngozi. Safi, mpole, na imetengenezwa kwa uangalifu Tanzania.">Trusted daily skin protection. Pure, gentle, and made with care in Tanzania.</p>
         <div class="footer-social">
           <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="#"><i class="fa-brands fa-instagram"></i></a>
@@ -991,38 +275,38 @@
         </div>
       </div>
       <div class="footer-col">
-        <h4>Shop</h4>
+        <h4 data-lang-en="Shop" data-lang-sw="Duka">Shop</h4>
         <div class="footer-links">
-          <a href="#products">Essential Oils</a>
-          <a href="#products">Carrier Oils</a>
-          <a href="#products">Facial Oils</a>
-          <a href="#products">Sets &amp; Kits</a>
+          <a href="#products" data-lang-en="Classic Jelly" data-lang-sw="Jeli Kawaida">Classic Jelly</a>
+          <a href="#products" data-lang-en="Aloe Jelly" data-lang-sw="Jeli ya Aloe">Aloe Jelly</a>
+          <a href="#products" data-lang-en="Cocoa Jelly" data-lang-sw="Jeli ya Koko">Cocoa Jelly</a>
+          <a href="#products" data-lang-en="Travel Size" data-lang-sw="Ukubwa wa Kusafiria">Travel Size</a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Support</h4>
+        <h4 data-lang-en="Support" data-lang-sw="Msaada">Support</h4>
         <div class="footer-links">
-          <a href="#">Shipping Info</a>
-          <a href="#">Returns</a>
-          <a href="#">FAQ</a>
-          <a href="#">Contact</a>
+          <a href="#" data-lang-en="Shipping" data-lang-sw="Usafirishaji">Shipping</a>
+          <a href="#" data-lang-en="Returns" data-lang-sw="Kurudisha">Returns</a>
+          <a href="#" data-lang-en="FAQ" data-lang-sw="Maswali">FAQ</a>
+          <a href="#contact" data-lang-en="Contact" data-lang-sw="Wasiliana">Contact</a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4 data-lang-en="Contact" data-lang-sw="Wasiliana">Contact</h4>
         <div class="footer-contact-items">
           <div class="fci"><i class="fa-solid fa-phone"></i> +255 712 345 678</div>
-          <div class="fci"><i class="fa-regular fa-envelope"></i> hello@pureoil.co.tz</div>
-          <div class="fci"><i class="fa-solid fa-location-dot"></i> Arusha, Tanzania</div>
-          <div class="fci"><i class="fa-regular fa-clock"></i> Mon–Sat: 8am – 6pm</div>
+          <div class="fci"><i class="fa-regular fa-envelope"></i> hello@komanya.co.tz</div>
+          <div class="fci"><i class="fa-solid fa-location-dot"></i> Mwanza, Tanzania</div>
+          <div class="fci"><i class="fa-regular fa-clock"></i> <span data-lang-en="Mon–Sat: 8am – 6pm" data-lang-sw="Jumatatu–Jumamosi: 8am – 6pm">Mon–Sat: 8am – 6pm</span></div>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <?= date('Y') ?> Pure Oil Co. All rights reserved.</span>
+      <span>© <?= date('Y') ?> KOMANYA. <span data-lang-en="All rights reserved." data-lang-sw="Haki zote zimehifadhiwa.">All rights reserved.</span></span>
       <div class="footer-bottom-links">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
+        <a href="#" data-lang-en="Privacy" data-lang-sw="Faragha">Privacy</a>
+        <a href="#" data-lang-en="Terms" data-lang-sw="Masharti">Terms</a>
       </div>
     </div>
   </div>
@@ -1032,161 +316,27 @@
 <div class="modal-overlay" id="cartModal">
   <div class="modal">
     <button class="modal-close" id="closeCartBtn">&times;</button>
-    <h2><i class="fa-solid fa-bag-shopping" style="color:var(--blue);"></i> Your Cart</h2>
-    <p class="modal-sub" id="cartSub">Items you’ve selected</p>
+    <h2><i class="fa-solid fa-bag-shopping"></i> <span data-lang-en="Your Cart" data-lang-sw="Rukwama Yako">Your Cart</span></h2>
+    <p class="modal-sub" id="cartSub" data-lang-en="Items you’ve selected" data-lang-sw="Vitu ulivyochagua">Items you’ve selected</p>
     <div id="cartItems">
-      <div class="cart-empty"><i class="fa-regular fa-face-frown"></i><p>Your cart is empty.</p></div>
+      <div class="cart-empty"><i class="fa-regular fa-face-frown"></i><p data-lang-en="Your cart is empty." data-lang-sw="Rukwama yako ni tupu.">Your cart is empty.</p></div>
     </div>
     <div class="cart-total" style="display:none;" id="cartTotalWrap">
-      <span>Total</span>
+      <span data-lang-en="Total" data-lang-sw="Jumla">Total</span>
       <span id="cartTotal">TZS 0</span>
     </div>
     <button class="btn btn-primary btn-full" style="margin-top:16px;display:none;" id="checkoutBtn">
-      <i class="fa-solid fa-lock"></i> Proceed to Checkout
+      <i class="fa-solid fa-lock"></i> <span data-lang-en="Proceed to Checkout" data-lang-sw="Endelea na Malipo">Proceed to Checkout</span>
     </button>
   </div>
 </div>
 
 <!-- ========== SCROLL TO TOP ========== -->
-<button id="scrollTop" style="position:fixed;bottom:30px;right:30px;background:var(--blue);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 24px rgba(37,99,235,0.3);transition:var(--transition);display:none;z-index:999;">
+<button id="scrollTop" style="position:fixed;bottom:30px;right:30px;background:var(--blue);color:var(--white);border:none;width:48px;height:48px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow-md);transition:var(--transition);display:none;z-index:999;">
   <i class="fa-solid fa-arrow-up"></i>
 </button>
 
 <!-- ========== JAVASCRIPT ========== -->
-<script>
-  // ========== TOAST SYSTEM ==========
-  function showToast(message, type = 'success') {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.innerHTML = `<i class="fa-${type === 'success' ? 'solid fa-check-circle' : 'solid fa-exclamation-circle'}"></i> ${message}`;
-    container.appendChild(toast);
-    setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
-  }
-
-  // ========== MOBILE MENU ==========
-  document.getElementById('hamburgerBtn').addEventListener('click', function() {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  });
-  document.querySelectorAll('#mobileMenu a').forEach(link => {
-    link.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
-  });
-
-  // ========== NAVBAR SCROLL ==========
-  window.addEventListener('scroll', function() {
-    const nav = document.getElementById('navbar');
-    if (window.scrollY > 20) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
-    // Scroll to top button
-    const btn = document.getElementById('scrollTop');
-    if (window.scrollY > 400) btn.style.display = 'block';
-    else btn.style.display = 'none';
-  });
-  document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // ========== REVEAL ON SCROLL ==========
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-      }
-    });
-  }, { threshold: 0.15 });
-  reveals.forEach(el => observer.observe(el));
-
-  // ========== CART LOGIC ==========
-  let cart = [];
-  const cartCountEl = document.getElementById('cartCount');
-  const cartItemsEl = document.getElementById('cartItems');
-  const cartTotalEl = document.getElementById('cartTotal');
-  const cartTotalWrap = document.getElementById('cartTotalWrap');
-  const checkoutBtn = document.getElementById('checkoutBtn');
-
-  function updateCartUI() {
-    const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    cartCountEl.textContent = count;
-    if (count === 0) {
-      cartItemsEl.innerHTML = `<div class="cart-empty"><i class="fa-regular fa-face-frown"></i><p>Your cart is empty.</p></div>`;
-      cartTotalWrap.style.display = 'none';
-      checkoutBtn.style.display = 'none';
-      document.getElementById('cartSub').textContent = 'Items you’ve selected';
-      return;
-    }
-    let html = '';
-    let total = 0;
-    cart.forEach((item, index) => {
-      const subtotal = item.price * item.qty;
-      total += subtotal;
-      html += `
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <h4>${item.name}</h4>
-            <span>TZS ${item.price.toLocaleString()} × ${item.qty}</span>
-          </div>
-          <div class="cart-item-actions">
-            <button onclick="changeQty(${index}, -1)"><i class="fa-solid fa-minus"></i></button>
-            <span style="font-weight:600;margin:0 6px;">${item.qty}</span>
-            <button onclick="changeQty(${index}, 1)"><i class="fa-solid fa-plus"></i></button>
-            <button onclick="removeItem(${index})" style="color:#ef4444;"><i class="fa-regular fa-trash-can"></i></button>
-          </div>
-        </div>
-      `;
-    });
-    cartItemsEl.innerHTML = html;
-    cartTotalEl.textContent = `TZS ${total.toLocaleString()}`;
-    cartTotalWrap.style.display = 'flex';
-    checkoutBtn.style.display = 'block';
-    document.getElementById('cartSub').textContent = `${count} item${count > 1 ? 's' : ''} in your cart`;
-  }
-
-  function addToCart(name, price) {
-    const existing = cart.find(item => item.name === name);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({ name, price, qty: 1 });
-    }
-    updateCartUI();
-    showToast(`${name} added to cart!`, 'success');
-  }
-
-  function changeQty(index, delta) {
-    cart[index].qty += delta;
-    if (cart[index].qty <= 0) {
-      cart.splice(index, 1);
-    }
-    updateCartUI();
-  }
-
-  function removeItem(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-  }
-
-  // ========== CART MODAL ==========
-  const cartModal = document.getElementById('cartModal');
-  document.getElementById('openCartBtn').addEventListener('click', () => {
-    cartModal.classList.add('active');
-  });
-  document.getElementById('closeCartBtn').addEventListener('click', () => {
-    cartModal.classList.remove('active');
-  });
-  cartModal.addEventListener('click', (e) => {
-    if (e.target === cartModal) cartModal.classList.remove('active');
-  });
-
-  // Checkout placeholder
-  document.getElementById('checkoutBtn').addEventListener('click', () => {
-    if (cart.length === 0) return;
-    showToast('Checkout coming soon! (Admin panel in next step)', 'success');
-    cartModal.classList.remove('active');
-  });
-
-  // ========== DEMO: Pre‑fill cart for testing (optional) ==========
-  // Uncomment to test with items:
-  // addToCart('Lavender Calming Oil', 12500);
-  // addToCart('Jojoba Glow Oil', 9800);
-</script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
